@@ -78,7 +78,17 @@ class Fyta extends utils.Adapter {
 		//let loadDataFailedCount = 0;
 		//const loadDataFailedMaxCount = 3;
 		const intervalFn = () => {
-			this.loadData().then((success) => {
+			// Prevent overlapping runs (and thus parallel HTTP requests)
+			if (this.loadDataRunning) {
+				this.log.warn("Previous data load still running, skipping this interval");
+				return;
+			}
+			this.loadDataRunning = true;
+			this.loadData().catch((error) => {
+				this.log.error(`loadData failed: ${error.message}`);
+			}).finally(() => {
+				this.loadDataRunning = false;
+			}).then((success) => {
 				/*
 				if (!success || success == null) {
 					loadDataFailedCount++;
@@ -270,7 +280,9 @@ class Fyta extends utils.Adapter {
 				return data;
 			}
 
+			const body = await response.text().catch(() => "");
 			this.log.error(`Retrieving raw values for plantID ${plantID} was not successfull (HTTP-Status ${response.status})`);
+			this.log.debug(`RawValue-Response body: ${body.substring(0, 1000)}`);
 		} catch (err) {
 			this.log.error(`An error occured while retrieving raw values for ${plantID}: ${err.message}`);
 		}
@@ -429,21 +441,21 @@ class Fyta extends utils.Adapter {
 							this.log.debug("Wait for not stressing API...");
 							await this.sleep(500);
 
-							this.downloadImage(plant[property], filename, resultLogin.token)
-								.then((filename) => {
-									this.setStateOrCreate(`${plantObjectID}.${property}_local`, filename, {
-										common: {
-											name: property,
-											type: "string",
-											role: "url",
-											read: true,
-											write: false,
-										},
-									});
-								})
-								.catch((error) => {
-									this.log.error(error.message);
+							// Await download so that no other request runs in parallel
+							try {
+								const localFilename = await this.downloadImage(plant[property], filename, resultLogin.token);
+								this.setStateOrCreate(`${plantObjectID}.${property}_local`, localFilename, {
+									common: {
+										name: property,
+										type: "string",
+										role: "url",
+										read: true,
+										write: false,
+									},
 								});
+							} catch (error) {
+								this.log.error(error.message);
+							}
 						}
 					}
 
