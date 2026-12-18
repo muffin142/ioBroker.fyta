@@ -29,19 +29,6 @@
         "uk": "Увімкнені автоматичні випуски\nОновлені залежності",
         "zh-cn": "启用自动发布\n更新的依赖关系"
       },
-      "0.2.8": {
-        "en": "Enabled automated Releases",
-        "de": "Automatisierte Releases",
-        "ru": "Включенные автоматические релизы",
-        "pt": "Versões automáticas ativadas",
-        "nl": "Geautomatiseerde releases ingeschakeld",
-        "fr": "Sorties automatisées activées",
-        "it": "Rilasci automatici abilitati",
-        "es": "Permitió lanzamientos automáticos",
-        "pl": "Włączone automatyczne wydania",
-        "uk": "Увімкнені автоматичні випуски",
-        "zh-cn": "启用自动发布"
-      },
       "0.2.7": {
         "en": "repaired error in writing rawValues",
         "de": "Fehler beim Schreiben von RawValues behoben",

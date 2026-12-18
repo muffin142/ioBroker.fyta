@@ -1,0 +1,20 @@
+{
+    "Air Humidity": "Air Humidity",
+    "Battery low": "Battery low",
+    "Clear all data on next start": "Clear all data on next start",
+    "Common settings": "Common settings",
+    "For which plant data points would you like to receive notifications?": "For which plant data points would you like to receive notifications?",
+    "For which sensor data points would you like to receive notifications?": "For which sensor data points would you like to receive notifications?",
+    "Garden that plants are assigned to when they dont belong to any other garden": "Garden plants are assigned to when they dont belong to any other garden",
+    "Light": "Light",
+    "Moisture": "Moisture",
+    "Name for virtual garden": "Name for virtual garden",
+    "Notifications": "Notifications",
+    "Nutrients": "Nutrients",
+    "Password": "Password",
+    "Retrieve raw values": "Retrieve raw values",
+    "Send notifications already for low critical values (a little to warm/dark/...)": "Send notifications already for low critical values (a little to warm/dark/...)",
+    "Temperature": "Temperature",
+    "Use internal notification system": "Use internal notification system",
+    "eMail": "E-Mail-Address"
+}
